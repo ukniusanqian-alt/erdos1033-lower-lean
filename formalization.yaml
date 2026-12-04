@@ -26,6 +26,15 @@ classification:
   msc2020: ["05C35"]
 
 sources:
+  - title: "A 7/5 lower bound for Erdős Problem 1033 (this formalization)"
+    authors:
+      - "ukniusanqian-alt"
+    id: "https://github.com/ukniusanqian-alt/erdos1033-lower-lean"
+    type: "original-proof"
+    relationship: "other"
+    note: "This formalization first presents the result. To our knowledge no proof of a bound above (21/16) n has been published. A comment in the erdosproblems.com forum thread for this problem (August 2026) reports a flag-algebra computation suggesting about 1.4525 n, without a proof or a certificate."
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
   - title: "Degree sum for a triangle in a graph"
     authors:
       - "Genghua Fan"
@@ -54,7 +63,7 @@ sources:
         role: "problem-proposer"
     id: "https://www.erdosproblems.com/1033"
     type: "web post"
-    location: "https://www.erdosproblems.com/1033"
+    location: "https://www.erdosproblems.com/forum/thread/1033"
     relationship: "background"
     license: "unknown"
     author_endorsement: "n/a"
