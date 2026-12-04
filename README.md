@@ -52,8 +52,24 @@ integers outside Lean. No proof depends on Python.
 
 The certificate, the argument and the Lean proof were produced by Claude Fable 5.2 (Anthropic) in
 Claude Code, directed by the repository owner. No human mathematician has checked the argument; it
-is checked by Lean. A 7-vertex certificate of the same kind gives about `1.4531 n`; it is not
-formalized here. The bound is not proved for `n < 2000`, and the optimal constant is open.
+is checked by Lean. Registered as
+[PALOMAR-2026-12-04-000048](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000048).
+The bound is not proved for `n < 2000`, and the optimal constant is open.
+
+## Related work
+
+This is not the strongest lower bound that has been announced.
+
+- L. Eriksson, [erdos-1033-triangle-degree-sum](https://github.com/lluiseriksson/erdos-1033-triangle-degree-sum)
+  (2 December 2026): `(663/500) n` for `n ≥ 4.2·10⁷` with a complete Lean proof, and `(117/80) n`
+  for very large `n` from a 7-vertex certificate checked outside Lean.
+- R. Arun, [erdos-1033-triangle-degree](https://github.com/rohanarun/erdos-1033-triangle-degree)
+  (4 December 2026): `1.447 n` asymptotically from a 6-vertex certificate checked outside Lean.
+
+We have verified neither. The work here was done independently in late November 2026. As far as
+we know, `7/5` is the largest constant with a complete proof in a proof assistant. Certificates of
+the kind used here give about `1.4531 n` (7 vertices) and `1.4618 n` (8 vertices) for large `n`;
+they are checked by exact-arithmetic programs, not formalized.
 
 ## License
 
