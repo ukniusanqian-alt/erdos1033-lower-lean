@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1033: a triangle of degree sum at least 7n/5 in every graph with more than n²/4 edges (n ≥ 2000)"
+  description: >-
+    Lean 4 / Mathlib proof of a lower bound for a problem of Bollobás and Erdős. Let h(n) be the
+    largest number such that every graph on n vertices with more than n²/4 edges contains a
+    triangle whose vertex degrees sum to at least h(n). Fan (1988) proved h(n) ≥ (21/16) n. This
+    project proves h(n) ≥ (7/5) n for every n ≥ 2000. The proof has two parts. (1) A density
+    statement: if every triangle of a graph on m vertices has degree sum at most (703/500) m, then
+    the graph has at most (1/4 + 1/10000) m² edges. This is obtained from a 5-vertex flag-algebra
+    certificate (sums of squares plus nonnegative multiples of the triangle hypothesis), summed
+    over all maps from a 5-element set to the vertices, so that no error term appears; the finite
+    certificate inequality over the 1024 labelled 5-vertex graphs is checked by kernel evaluation.
+    (2) A vertex-deletion argument with Mantel's theorem, which turns the density statement into
+    the bound for all n ≥ 2000.
+  authors:
+    - "ukniusanqian-alt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "ukniusanqian-alt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "Degree sum for a triangle in a graph"
+    authors:
+      - "Genghua Fan"
+    id: "https://doi.org/10.1002/jgt.3190120216"
+    type: "paper"
+    location: "J. Graph Theory 12 (1988), no. 2, 249-263"
+    relationship: "background"
+    note: "Source of the previous lower bound h(n) ≥ (21/16) n. Its proof is not used here."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Flag algebras"
+    authors:
+      - "Alexander A. Razborov"
+    id: "https://doi.org/10.2178/jsl/1203350785"
+    type: "paper"
+    location: "J. Symbolic Logic 72 (2007), no. 4, 1239-1282"
+    relationship: "background"
+    note: "The method. The proof here does not formalize the flag algebra; it formalizes one finite instance directly, as an inequality between sums over maps from a 5-element set."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #1033 and its forum thread"
+    contributors:
+      - name: "Béla Bollobás"
+        role: "problem-proposer"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/1033"
+    type: "web post"
+    location: "https://www.erdosproblems.com/1033"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1033.lean"
+    relationship: "other"
+    note: "States the problem and Fan's bound (erdos_1033.variants.fan, with sorry). The statement proved here has the same shape with 21 * n ≤ 16 * _ replaced by 7 * n ≤ 5 * _ and the extra hypothesis 2000 ≤ n. It is not in that file."
+  - id: "https://github.com/ukniusanqian-alt/erdos654-lean"
+    relationship: "other"
+    note: "Contains a Lean proof of erdos_1033 (the negative answer to the question about 2(√3 - 1)), an upper-bound construction. Independent of this project."
+
+status:
+  scope: >-
+    Proves the lower bound h(n) ≥ (7/5) n for all n ≥ 2000. The optimal constant is not determined:
+    the best known construction gives about 1.46388 n. A 7-vertex certificate of the same kind
+    gives about 1.4531 n but is not formalized. The bound is not proved for n < 2000.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: "AI agents computed the flag-algebra certificate with a semidefinite programming solver and rounded it to exact rationals, wrote the paper proof, wrote the Lean source, compiled it with lake against pinned Mathlib and iterated on compiler errors. A separate agent instance refereed the paper proof and re-verified the certificate with independently written exact-arithmetic code. The human directed the work."
+      cost:
+        wall_time: "about 1 day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "The agents were asked to improve the known bounds for Erdős Problem 1033 and then to formalize the smallest certificate that beats Fan's bound."
+  spend_usd: "subscription-based"
+  notes: "The mathematics (certificate, density argument, vertex-deletion lemma) and the Lean proof were produced by AI agents (Claude) under the direction of the repository owner. No human mathematician has checked the argument; it is checked by Lean. The certificate data in Erdos1033Lower/Cert.lean is generated by gen/gen_cert.py from gen/cert_N5_T14060.json; no proof depends on Python."
+
+fidelity:
+  divergences: "There is no prior published statement of this bound. The Lean proof differs from the usual flag-algebra presentation: it sums over all maps from a 5-element set to the vertex set (not only injective ones), which makes the density statement an exact inequality with no error term, and it uses the labelled (unsymmetrized) certificate, symmetrized over the 120 permutations inside the kernel check."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "lake build passes with no sorry in the proof development; #print axioms reports only propext, Classical.choice and Quot.sound; no native_decide. The certificate was re-verified outside Lean by three exact-arithmetic programs. No independent human review."
+
+alignment:
+  namespace: "Erdos1033"
+  statements:
+    - source: "Lower bound for Erdős Problem 1033"
+      lean: "Erdos1033.erdos_1033.variants.seven_fifths"
+      module: "Challenge"
+      status: "proved"
+      note: "For n ≥ 2000, every graph on Fin n with n² < 4 e(G) has a 3-clique t with 7 n ≤ 5 Σ_{v ∈ t} deg v."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures for the shape of the statement; erdosproblems.com; CVXPY with the Clarabel and SDPA semidefinite programming solvers, used to find the certificate."
